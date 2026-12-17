@@ -117,6 +117,43 @@ def _fit_admm(outcome, design, triangular, mu, b, tol, max_iter, inner_max_iter)
     )
 
 
+@dataclass
+class _Tangent:
+    u: np.ndarray
+    v: np.ndarray
+    i: np.ndarray
+    j: np.ndarray
+    gram: np.ndarray | None
+
+    def rank_project(self, z):
+        left = self.u @ (self.u.T @ z)
+        return left + ((z - left) @ self.v) @ self.v.T
+
+    def project(self, z):
+        result = self.rank_project(z)
+        if self.i.size:
+            adjust = np.zeros_like(result)
+            adjust[self.i, self.j] = np.linalg.solve(self.gram, result[self.i, self.j])
+            result -= self.rank_project(adjust)
+            result[self.i, self.j] = 0.0
+        return result
+
+    def leverage(self):
+        a = np.sum(self.u**2, axis=1)[:, None]
+        b = np.sum(self.v**2, axis=1)
+        diag = a + b - a * b
+        if self.i.size:
+            # Columns of R C' chol(C R C')^(-T) are orthonormal. Accumulate
+            # their squared entries without allocating an N by active matrix.
+            chol = np.linalg.cholesky(self.gram)
+            directions = np.linalg.solve(chol, np.eye(len(chol)))
+            adjust = np.zeros_like(diag)
+            for values in directions:
+                adjust[self.i, self.j] = values
+                diag -= self.rank_project(adjust)**2
+        return diag.ravel()
+
+
 def _project_design(fit, design, rank_rtol, active_tol, geometry_tol, max_active):
     """Project off the intersection without materializing an N by N matrix."""
     baseline = fit.baseline
@@ -144,12 +181,7 @@ def _project_design(fit, design, rank_rtol, active_tol, geometry_tol, max_active
         info["correction_status"] = "ambiguous_face"
         return None
 
-    def tangent(z):
-        left = u @ (u.T @ z)
-        return left + ((z - left) @ v) @ v.T
-
-    projected = np.empty_like(design)
-    tangent_design = [tangent(z.reshape(baseline.shape)) for z in design.T]
+    gram = None
     if i.size:
         # Gram of active coordinate functionals on the rank tangent.
         left = u[i] @ u[i].T
@@ -160,17 +192,14 @@ def _project_design(fit, design, rank_rtol, active_tol, geometry_tol, max_active
         if smallest <= geometry_tol**2:
             info["correction_status"] = "nontransverse_face"
             return None
-        weights = np.linalg.solve(gram, np.column_stack([z[i, j] for z in tangent_design]))
     else:
         info["transversality"] = 1.0
 
-    for k, z in enumerate(tangent_design):
-        if i.size:
-            adjust = np.zeros_like(baseline)
-            adjust[i, j] = weights[:, k]
-            z = z - tangent(adjust)
-        projected[:, k] = design[:, k] - z.ravel()
-    return projected, u @ v.T
+    tangent = _Tangent(u, v, i, j, gram)
+    projected = np.empty_like(design)
+    for k, column in enumerate(design.T):
+        projected[:, k] = column - tangent.project(column.reshape(baseline.shape)).ravel()
+    return projected, u @ v.T, tangent
 
 
 def _correct(fit, outcome, design, triangular, mu, projected, polar, geometry_tol):
@@ -260,6 +289,14 @@ def fit_nonnegative_panel(
     or experimental_covariance. These are research outputs with no
     coverage guarantee. Nonconvergence raises RuntimeError.
     """
+    return _fit_panel(O, Z, mu=mu, rho=rho, tol=tol, max_iter=max_iter,
+                      inner_max_iter=inner_max_iter, rank_rtol=rank_rtol,
+                      active_tol=active_tol, geometry_tol=geometry_tol,
+                      max_active=max_active)[0]
+
+
+def _fit_panel(O, Z, *, mu, rho=None, tol=1e-8, max_iter=3000, inner_max_iter=100,
+               rank_rtol=1e-6, active_tol=None, geometry_tol=1e-6, max_active=1024):
     if any(not np.isfinite(x) or x <= 0 for x in (mu, tol)):
         raise ValueError("mu and tol must be finite and positive")
     if not (0 <= rank_rtol < 1 and 0 < geometry_tol < 1
@@ -289,5 +326,6 @@ def fit_nonnegative_panel(
     fit.diagnostics["design_condition"] = float(np.linalg.cond(triangular))
     geometry = _project_design(fit, design, rank_rtol, active_tol, geometry_tol, max_active)
     if geometry is not None:
-        _correct(fit, outcome, design, triangular, mu, *geometry, geometry_tol)
-    return fit
+        projected, polar, _ = geometry
+        _correct(fit, outcome, design, triangular, mu, projected, polar, geometry_tol)
+    return fit, outcome, z, triangular, geometry
