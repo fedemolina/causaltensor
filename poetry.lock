@@ -1230,6 +1230,60 @@ files = [
 ]
 
 [[package]]
+name = "narwhals"
+version = "2.30.0"
+description = "Extremely lightweight compatibility layer between dataframe libraries"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+markers = "python_version == \"3.10\""
+files = [
+    {file = "narwhals-2.30.0-py3-none-any.whl", hash = "sha256:b46b33de7b34d75af41bfcb1e1c4cebf9f0426e2c5d1a72a88e57adae9ffefba"},
+    {file = "narwhals-2.30.0.tar.gz", hash = "sha256:ccd50c05e38f94ced64b2b0835c606d91f28d08b186dbec35e0a43a11a091dd5"},
+]
+
+[package.extras]
+cudf = ["cudf-cu12 (>=24.10.0) ; sys_platform == \"linux\""]
+dask = ["dask[dataframe] (>=2024.8)", "narwhals-dask (>=0.1.0)"]
+duckdb = ["duckdb (>=1.1)"]
+ibis = ["ibis-framework (>=6.0.0)", "packaging (>=21.3)", "pyarrow-hotfix (>=0.7)"]
+modin = ["modin (>=0.22.0)"]
+pandas = ["pandas (>=1.3.4)"]
+polars = ["polars (>=0.20.4)"]
+pyarrow = ["pyarrow (>=13.0.0)"]
+pyspark = ["pyspark (>=3.5.0)"]
+pyspark-connect = ["pyspark[connect] (>=3.5.0)"]
+sql = ["narwhals[duckdb]", "sqlparse (>=0.5.5)"]
+sqlframe = ["sqlframe (>=3.22.0,!=3.39.3)"]
+
+[[package]]
+name = "narwhals"
+version = "2.31.0"
+description = "Extremely lightweight compatibility layer between dataframe libraries"
+optional = false
+python-versions = ">=3.11"
+groups = ["main"]
+markers = "python_version >= \"3.11\""
+files = [
+    {file = "narwhals-2.31.0-py3-none-any.whl", hash = "sha256:0c24d825592f8dee23e9fc869d7a129456481f6e7708def3091d04f68efafde6"},
+    {file = "narwhals-2.31.0.tar.gz", hash = "sha256:f41ade477d3e252841b2dc89b6085933f598560859fc32413f8b0dab636a8aec"},
+]
+
+[package.extras]
+cudf = ["cudf-cu12 (>=24.10.0) ; sys_platform == \"linux\""]
+dask = ["dask[dataframe] (>=2024.8)", "narwhals-dask (>=0.1.0)"]
+duckdb = ["duckdb (>=1.1)"]
+ibis = ["ibis-framework (>=6.0.0)", "packaging (>=21.3)", "pyarrow-hotfix (>=0.7)"]
+modin = ["modin (>=0.22.0)"]
+pandas = ["pandas (>=1.5.0)"]
+polars = ["polars (>=0.20.4)"]
+pyarrow = ["pyarrow (>=13.0.0)"]
+pyspark = ["pyspark (>=3.5.0)"]
+pyspark-connect = ["pyspark[connect] (>=3.5.0)"]
+sql = ["narwhals[duckdb]", "sqlparse (>=0.5.5)"]
+sqlframe = ["sqlframe (>=3.22.0,!=3.39.3)"]
+
+[[package]]
 name = "nest-asyncio"
 version = "1.6.0"
 description = "Patch asyncio to allow nested event loops"
@@ -1782,6 +1836,51 @@ files = [
     {file = "pyproject_hooks-1.2.0-py3-none-any.whl", hash = "sha256:9e5c6bfa8dcc30091c74b0cf803c81fdd29d94f01992a7707bc97babb1141913"},
     {file = "pyproject_hooks-1.2.0.tar.gz", hash = "sha256:1e859bd5c40fae9448642dd871adf459e5e2084186e8d2c2a79a824c970da1f8"},
 ]
+
+[[package]]
+name = "pyreadr"
+version = "0.5.9"
+description = "Reads/writes R RData and Rds files into/from pandas or polars data frames."
+optional = false
+python-versions = ">=3.9"
+groups = ["main"]
+files = [
+    {file = "pyreadr-0.5.9-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:f3c0f290ec134fa22f596e976294db45f2797588e630406b77c69adcdbc5c5a8"},
+    {file = "pyreadr-0.5.9-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:e303e8ed6a61593878b00b07d19bab98dfca272507c0d8f3270a0d24a41c9bce"},
+    {file = "pyreadr-0.5.9-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:3e5e3d2d7546c682c54b9f9d5f1337d9418856ba28b4dffc9b1b131c64add270"},
+    {file = "pyreadr-0.5.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4f5dd09de95f0da07bff0d26f1a5f284a8f4d8925e955a984c73315e33d2c036"},
+    {file = "pyreadr-0.5.9-cp310-cp310-win_amd64.whl", hash = "sha256:346f66d5ed97b3957e5c4d1c817d6eaa66def653a2d72c09240d45bcf13f84e2"},
+    {file = "pyreadr-0.5.9-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:f58f6feec83bb1fd8cc21e7cc8b0e02bf15641b3ae0f513e1a233069a88bb747"},
+    {file = "pyreadr-0.5.9-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:c4bf08479abd70e592935d9e50493f0053e4374dfd3366a92912e6f4591e0109"},
+    {file = "pyreadr-0.5.9-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:7c28c7d4b96b824c187469b064b1415d93ccb129f0c547fd23ee3416b8544ff7"},
+    {file = "pyreadr-0.5.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:cdc426b9afe5dda341fb3c0ed5036f68d6e7196bd1cd5dcc9ae659261f9666df"},
+    {file = "pyreadr-0.5.9-cp311-cp311-win_amd64.whl", hash = "sha256:633f5b4680f91d76c7606512bb84f4820eb7754444826369cc0c62be20a41f48"},
+    {file = "pyreadr-0.5.9-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:07c703900b043952f8aaf25b2e85ed21d5159fc707109615423506205a265855"},
+    {file = "pyreadr-0.5.9-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:94614f4a3a32659360fc2e506004398035f1ccab0c316b55f6907d477e17c89f"},
+    {file = "pyreadr-0.5.9-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:9b7d6ea49ab55b5bbc8136821e3ac3bfb08996f01f36230fe886c457e20d17ca"},
+    {file = "pyreadr-0.5.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4739a56afd7a46645cd8b00afb0e4bb79f659b160052c9208b26cd2edd26d01f"},
+    {file = "pyreadr-0.5.9-cp312-cp312-win_amd64.whl", hash = "sha256:9d930f1c2c7162caffbbf2b98f0e383fd2044dacf74d705bd722df98b38ffc66"},
+    {file = "pyreadr-0.5.9-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:edabfa72eb46a15b08c828e86b509405f28a1f14c85b36bb89eb13dfbf7b1bfa"},
+    {file = "pyreadr-0.5.9-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:31c8ef84906a7c91754775d0606566e35179a1a9e137e34d20bbdad5628f7074"},
+    {file = "pyreadr-0.5.9-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:62a6bb105ba2c34ae4d5dea16a33cc000f21263fc97e2fadaef8cd0d38690f83"},
+    {file = "pyreadr-0.5.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:6cef770a1272a6006b7620d6ee2f9b0247b49623a0aa2387fb0fcf686db9f18a"},
+    {file = "pyreadr-0.5.9-cp313-cp313-win_amd64.whl", hash = "sha256:d5152b69291765e361556b4b93185ad92ac6939f480a2116879c8ef97b0dd060"},
+    {file = "pyreadr-0.5.9-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:c969211bc6a6475a55b9857cfb93fd58a110bf3b17d65eaee4461b664aa6c43f"},
+    {file = "pyreadr-0.5.9-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:220afac40755a029662918b684c5fd1871df12a4fce5816b301f1ddfbdcbb64c"},
+    {file = "pyreadr-0.5.9-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:17ec7389d468cc09d728147603ee9bac2804a8687edaef8013835baffc85937e"},
+    {file = "pyreadr-0.5.9-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:3281ee70adf07fef02dc5f86393dc076dab711022c67bfae7fc2646c02f76460"},
+    {file = "pyreadr-0.5.9-cp314-cp314-win_amd64.whl", hash = "sha256:074f568dcf37e3fe17d04ecdac7b0a50c3190f97ac474960e046b3bb7fd3cf5b"},
+    {file = "pyreadr-0.5.9-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:8758dab19f4e96a9ebdcfcc99e9070d786c8ea2fa75482c71c09623d7c2df433"},
+    {file = "pyreadr-0.5.9-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:d64446823fb174ffa17f211f6d092e4323ce51ce9204905e35f5b7657d225f6a"},
+    {file = "pyreadr-0.5.9-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:18b76b155b56982074f8be4d1d9c134c22443a9590f29307ba0f9b8847965e6f"},
+    {file = "pyreadr-0.5.9-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:cb4b8233e568d6c0434f0a8428e08a3c849514a0f354fb3c6570577cb659afd3"},
+    {file = "pyreadr-0.5.9-cp315-cp315-win_amd64.whl", hash = "sha256:965fc4e0b334e78c1e28cf7b4ceed6cede68b595ddcb50738d9eebc2ae9e173b"},
+    {file = "pyreadr-0.5.9.tar.gz", hash = "sha256:7bb579718558b9ca806bec8d1bd67f91003eaaf87e70475bfa5c2347e2a0abda"},
+]
+
+[package.dependencies]
+narwhals = ">=2.26.0"
+numpy = "*"
 
 [[package]]
 name = "pytest"
@@ -2518,4 +2617,4 @@ testing = ["big-O", "jaraco.functools", "jaraco.itertools", "more-itertools", "p
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.10"
-content-hash = "fcd074703f26ea8c325f778fdd88f1d67afcd3fdcc27f092c3fea11bc15948c0"
+content-hash = "0d131790e83f1d9d7c12fcb679e858eca388b7ea659f88c263988333e38f044b"
