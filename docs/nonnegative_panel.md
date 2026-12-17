@@ -77,3 +77,67 @@ The solver divides the outcome and penalty by the largest absolute outcome
 It returns the original units. The default active tolerance is 1e-9 times
 this scale. An explicit active tolerance is in original outcome units.
 When changing currency units, scale mu together with the sales values.
+
+## A product-by-week counterfactual and effect summaries
+
+Use `estimate_nonnegative_effects` for the reporting API. Each nonzero
+design row marks one exposed cell. Include a binary exposure channel when
+a zero-valued modifier would otherwise hide an exposed cell. Any interactions
+must be defined before inspecting the estimated effects.
+
+```python
+import numpy as np
+from causaltensor import estimate_nonnegative_effects
+
+rng = np.random.default_rng(28)
+n, t = 30, 24
+exposed = rng.random((n, t)) < .3
+exposed[:, :4] = False
+small = (np.arange(n) < 12)[:, None]
+late = (np.arange(t) >= 16)[None, :]
+design = [exposed, exposed & small, exposed & late]
+sales = np.outer(np.linspace(1, 2, n), np.linspace(1, 2, t))
+sales += .5*exposed - .3*design[1] + .2*design[2]
+sales += rng.normal(0, .08, sales.shape)
+result = estimate_nonnegative_effects(
+    sales, design, mu=2.5/sales.size, method="refit",
+    counterfactual_weights=exposed/exposed.sum(),
+)
+print(result.diagnostics["correction_status"])
+print(result.counterfactual[0], result.observed_gaps[0])
+if result.diagnostics["effects_available"]:
+    print(result.treatment_effect, result.unit_effects[0], result.time_effects[-1])
+    print(result.effect_matrix[0])
+    print(result.standard_errors.treatment_effect)
+```
+
+- `counterfactual` is the nonnegative estimated untreated mean on the full
+  panel. `observed_gaps` contains observed minus predicted sales only where
+  exposed. It includes noise and estimation error.
+- `effect_matrix` is the signed design times the estimated coefficient
+  vector on exposed cells. A single binary channel imposes one common effect.
+  The example allows different increments for small products and late weeks.
+  These are conditional means under the specified model.
+- `treatment_effect` is the equal-cell mean of exposed increments.
+  `unit_effects` averages within each unit and `time_effects` within each
+  date. Empty groups and unexposed entries have NaN values. Overlapping
+  channels count once per cell.
+- The default `method="penalized"` returns penalized estimates without
+  standard errors. With `method="refit"`, both the baseline and coefficients
+  are estimated again on the selected tangent. The unclipped baseline is
+  in `linear_counterfactual`. Clipping for prediction can change its rank.
+  If correction is withheld, the penalized forecast and gaps remain available.
+  Effects, contrast and standard errors are None. Check `diagnostics`.
+- `standard_errors` on a successful refit contains experimental pointwise
+  HC2 estimates for the four effect summaries and the coefficients, using
+  joint leverage and a default denominator floor of 0.05. Margins use the
+  covariance of the shared coefficients. The optional weight matrix specifies
+  one preselected contrast of the linear baseline. Its estimate and standard
+  error are named `linear_counterfactual_contrast` on the result and on
+  `standard_errors`. They do not describe a clipped or realized outcome.
+- `fit` exposes the original solver result, including its distinct HC0
+  diagnostic. `inference_valid` stays false. Selection mistakes, weak
+  information, serial dependence and choosing the largest increment after
+  fitting can invalidate pointwise inference. A valid causal interpretation
+  also requires a defensible treatment design, stable untreated means and
+  absence of unmodeled anticipation or spillovers.

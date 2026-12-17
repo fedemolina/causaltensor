@@ -117,3 +117,12 @@ We also provide a function to help you find the right parameter $\lambda$ or ran
 .. code-block:: python
 
    M, a, b, tau = MC_NNM_with_cross_validation(O, 1-Z)
+
+
+Nonnegative counterfactuals and effect summaries
+************************************************
+
+For complete panels, use ``causaltensor.estimate_nonnegative_effects``
+to report nonnegative forecasts, observed gaps and fitted increments.
+The experimental API is documented in the
+`panel example <https://github.com/fedemolina/causaltensor/blob/main/docs/nonnegative_panel.md>`_.
