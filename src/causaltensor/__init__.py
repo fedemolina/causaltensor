@@ -44,6 +44,7 @@ from causaltensor import datasets
 from causaltensor import cauest
 
 from causaltensor.real import estimate
+from causaltensor.cauest import fit_nonnegative_panel, estimate_nonnegative_effects
 from causaltensor.semi_synthetic import run_experiment, run_aa_test
 from causaltensor.synthetic import generate
 
@@ -57,6 +58,8 @@ __all__ = [
     "cauest",
     # top-level convenience re-exports
     "estimate",
+    "fit_nonnegative_panel",
+    "estimate_nonnegative_effects",
     "run_experiment",
     "run_aa_test",
     "generate",

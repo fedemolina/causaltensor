@@ -1,7 +1,7 @@
 API Reference
 =============
 
-All estimators follow a common two-step API::
+Panel solver classes follow a common two-step API::
 
     solver = <SolverClass>(O, Z, ...)   # attach data
     result = solver.fit(...)            # run the algorithm
@@ -233,3 +233,21 @@ and benchmark estimators under controlled conditions.
 .. autofunction:: causaltensor.semi_synthetic.experiment.run_experiment
 
 .. autofunction:: causaltensor.semi_synthetic.aa_test.run_aa_test
+
+Nonnegative panel regression (experimental)
+-------------------------------------------
+
+For a fully observed outcome matrix, use
+``causaltensor.estimate_nonnegative_effects(O, Z, mu=mu)`` directly.
+This standalone API returns a nonnegative counterfactual, observed gaps
+and signed model-based effects. A binary mask specifies one common effect.
+Pass a stack of treatment channels to model heterogeneous responses.
+The optional refit can withhold effects. Check
+``result.diagnostics["effects_available"]`` before reading them.
+
+See ``tutorials/guides/05_nonnegative_counterfactuals.ipynb`` for a runnable
+example and ``docs/nonnegative_panel.md`` for inference limitations.
+
+.. autofunction:: causaltensor.estimate_nonnegative_effects
+
+.. autofunction:: causaltensor.fit_nonnegative_panel
