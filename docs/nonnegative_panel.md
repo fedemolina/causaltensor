@@ -1,5 +1,7 @@
 # Experimental nonnegative convex panel regression
 
+[Run the weekly sales tutorial](../tutorials/guides/05_nonnegative_counterfactuals.ipynb) for a complete example with synthetic counts, placebo tuning and group effects.
+
 `fit_nonnegative_panel` fits a fully observed panel with nonnegative untreated
 means and unrestricted additive treatment coefficients. The new entry point
 leaves the existing `DCPanelSolver.fit` API and its experimental
